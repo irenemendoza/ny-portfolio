@@ -69,6 +69,16 @@ header{
     }
 }
 
+#navbar .arrow-header svg{
+    width: 15px;
+}
+
+@media (min-width: 768px) {
+    #navbar .arrow-header svg{
+        width: 20px;
+    }
+}
+
 
 
 
