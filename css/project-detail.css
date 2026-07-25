@@ -206,7 +206,7 @@ main{
         }
 
         ul{
-            list-style-type: disc;
+            list-style-type: circle;
             padding: 1.5rem;
         }
         
