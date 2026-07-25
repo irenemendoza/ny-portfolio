@@ -65,9 +65,9 @@
                 <p>Decisiones técnicas clave:</p>
                 <ul id="decisiones">
                     <li><strong>Control de acceso por roles</strong> con permisos granulares por vista, no solo por modelo. Cada perfil ve y puede hacer exactamente lo que le corresponde.</li>
-                    <li><strong>Señales de Django (post_save)</strong> para la creación automática de perfiles de empleado, con exclusión explícita de superusuarios tras detectar un bug en producción que bloqueaba la aplicación.</li>
-                    <li><strong>Constraint UniqueConstraint</strong> condicional en PostgreSQL para garantizar que un empleado no pueda tener dos fichajes abiertos simultáneamente.</li>
-                    <li>Separación de settings en base.py, development.py y production.py con variables de entorno gestionadas por <strong>python-decouple</strong>.</li>
+                    <li><strong>Señales de Django</strong> (<code class="inline-code">post_save</code>) para la creación automática de perfiles de empleado, con exclusión explícita de superusuarios tras detectar un bug en producción que bloqueaba la aplicación.</li>
+                    <li><strong>Constraint</strong> <code class="inline-code">UniqueConstraint</code> condicional en PostgreSQL para garantizar que un empleado no pueda tener dos fichajes abiertos simultáneamente.</li>
+                    <li>Separación de settings en <code class="inline-code">base.py</code>, <code class="inline-code">development.py</code> y <code class="inline-code">production.py</code> con variables de entorno gestionadas por <code class="inline-code">python-decouple</code>.</li>
                     <li>Despliegue en Digital Ocean con uWSGI + Nginx gestionado por <strong>CloudPanel</strong>, incluyendo certificado SSL con <strong>Let's Encrypt</strong>.</li>
                 </ul>
             </div>
@@ -210,15 +210,15 @@
                     <span>01</span>
                     <div>
                         <h3>Conflicto entre señales de Django y el superusuario</h3>
-                        <p>Al resetear la base de datos y recrear el superusuario, la señal post_save asociada al modelo User intentaba crear automáticamente un perfil Employee para él, provocando un error que bloqueaba la aplicación.</p>
-                        <p>Lo resolví añadiendo una condición en el handler para excluir a los superusuarios del proceso de creación automática (if not instance.is_superuser).</p>
+                        <p>Al resetear la base de datos y recrear el superusuario, la señal <code class="inline-code">post_save</code> asociada al modelo <code class="inline-code">User</code> intentaba crear automáticamente un perfil <code class="inline-code">Employee</code> para él, provocando un error que bloqueaba la aplicación.</p>
+                        <p>Lo resolví añadiendo una condición en el handler para excluir a los superusuarios del proceso de creación automática (<code class="inline-code">if not instance.is_superuser</code>).</p>
                     </div>
                 </article>
                 <article>
                     <span>02</span>
                     <div>
                         <h3>Integración de Chart.js con datos del servidor</h3>
-                        <p>Necesitaba mostrar estadísticas de asistencia de forma visual y nunca había usado ninguna librería de gráficos. El reto principal fue pasar datos desde las vistas de Django a JavaScript: los diccionarios y listas de Python no se pueden inyectar directamente en el template, sino que requieren serialización con json.dumps() para que Chart.js los interprete correctamente.</p>
+                        <p>Necesitaba mostrar estadísticas de asistencia de forma visual y nunca había usado ninguna librería de gráficos. El reto principal fue pasar datos desde las vistas de Django a JavaScript: los diccionarios y listas de Python no se pueden inyectar directamente en el template, sino que requieren serialización con <code class="inline-code">json.dumps()</code> para que Chart.js los interprete correctamente.</p>
                         <p>El resultado fueron gráficas interactivas integradas en los dashboards de cada rol.</p>
                     </div>
                 </article>
@@ -226,15 +226,15 @@
                     <span>03</span>
                     <div>
                         <h3>Interferencia de señales en el entorno de tests</h3>
-                        <p>Al ejecutar los tests unitarios, la señal post_save disparaba la creación automática de un Employee sin departamento asignado, provocando un IntegrityError porque el campo department no admite NULL.</p>
-                        <p>La solución fue desconectar la señal en setUpClass() y reconectarla en tearDownClass(), aislando los tests de efectos secundarios y permitiendo crear los objetos de prueba con control total sobre sus dependencias.</p>
+                        <p>Al ejecutar los tests unitarios, la señal <code class="inline-code">post_save</code> disparaba la creación automática de un <code class="inline-code">Employee</code> sin departamento asignado, provocando un <code class="inline-code">IntegrityError</code> porque el campo <code class="inline-code">department</code> no admite <code class="inline-code">NULL</code>.</p>
+                        <p>La solución fue desconectar la señal en <code class="inline-code">setUpClass()</code> y reconectarla en <code class="inline-code">tearDownClass()</code>, aislando los tests de efectos secundarios y permitiendo crear los objetos de prueba con control total sobre sus dependencias.</p>
                     </div>
                 </article>
                 <article>
                     <span>04</span>
                     <div>
                         <h3>Fichajes huérfanos que bloqueaban nuevos registros</h3>
-                        <p>Registros de asistencia de sesiones anteriores que nunca recibieron check_out impedían que los empleados pudieran fichar de nuevo, porque un UniqueConstraint condicional garantiza que solo pueda existir un fichaje abierto por empleado.</p>
+                        <p>Registros de asistencia de sesiones anteriores que nunca recibieron <code class="inline-code">check_out</code> impedían que los empleados pudieran fichar de nuevo, porque un <code class="inline-code">UniqueConstraint</code> condicional garantiza que solo pueda existir un fichaje abierto por empleado.</p>
                         <p>Este problema me enseñó a diseñar la lógica de negocio pensando en estados inconsistentes reales, no solo en el flujo ideal. También me obligó a alinear los filtros de la vista con la validación del modelo para que la interfaz reflejara correctamente el estado real de los datos.</p>
                     </div>
                 </article>
