@@ -79,7 +79,7 @@
             <p>La primera versión nació como ejercicio de lógica pura: generación de tablero, colocación aleatoria según dificultad, apretura en cascada, detección de victoria/derrota. Con el tiempo creció hacia una app full-stack real:</p>
             <ul>
                 <li><span class="acent">Backend inicial con Supabase (BaaS)</span> para el leaderboard global.</li>
-                <li><span>Migración completa a una API propia:</span>Cloudflare Worker + D1 (SQLite en el edge), con validación de payloads, CORS restringido a dominio propio y migraciones SQL versionadas.</li>
+                <li><span class="acent">Migración completa a una API propia:</span>Cloudflare Worker + D1 (SQLite en el edge), con validación de payloads, CORS restringido a dominio propio y migraciones SQL versionadas.</li>
                 <li>No fue un lift and shift: implicó diseñar el esquema de datos, escribir los endpoints REST <code class="inline-code">POST/GET /api/scores</code> y desplegar infraestructura serverless real en producción.</li>
                 <li>Frontend con Vite + Sass, y SweetAlert2 sustituyendo los <code class="inline-code">alert</code>/<code class="inline-code">prompt</code> nativos.</li>
             </ul>
