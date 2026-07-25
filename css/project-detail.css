@@ -66,6 +66,20 @@ header{
 
 
 main{
+    .inline-code {
+        font-family: 'Space Mono', monospace;
+        letter-spacing: 0.12rem;
+        font-size: 0.9em;
+        background-color: rgba(202, 255, 0, 0.05); /* acid green muy suave */
+        color: #CAFF00; /* acid green */
+        padding: 0.1em 0.4em;
+        border-radius: 4px;
+        border: 1px solid rgba(202, 255, 0, 0.25);
+    }
+    .to-projects{
+        display: flex;
+        align-content: center;
+    }
     .project-header{
         padding: 0 1.5rem;
         img{
@@ -125,6 +139,11 @@ main{
    .project-description{
         margin-bottom: 3rem;
 
+        .acent{
+            color: white;
+            font-weight: 600;
+        }
+
         .problem{
             margin-bottom: 3rem;
         }
@@ -151,11 +170,66 @@ main{
             margin-bottom: 1.5rem;
         }
 
+        h4{
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
         p{
             color: var(--color-gray);
             margin-bottom: 1rem;
         }
+
+        li{
+            color: var(--color-gray);
+            margin-bottom: 1rem;
+        }
+
+        ol{
+            padding: 1.5rem;
+        }
+
+        ul{
+            list-style-type: disc;
+            padding: 1.5rem;
+        }
     }
+
+    table{
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.75rem;
+            margin-bottom: 1rem;
+            overflow-x: auto;
+            display: block;
+
+            thead tr{
+                border-bottom: 2px solid var(--color-acid);
+            }
+
+            th{
+                color: var(--color-acid);
+                text-align: left;
+                letter-spacing: 0.15rem;
+                padding: 0.75rem 1rem;
+                font-weight: normal;
+            }
+
+            td{
+                color: var(--color-white);
+                padding: 0.75rem 1rem;
+                border-bottom: 1px solid var(--color-gray);
+            }
+
+            tr:last-child td{
+                border-bottom: none;
+            }
+
+            tr:hover td{
+                background-color: var(--color-black);
+            }
+        }
+
         /* Descripción del proyecto */
     .project-problem{
         padding: 0 2rem;
@@ -194,40 +268,7 @@ main{
             margin-bottom: 1rem;
         }
 
-        table{
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.75rem;
-            margin-bottom: 1rem;
-            overflow-x: auto;
-            display: block;
-
-            thead tr{
-                border-bottom: 2px solid var(--color-acid);
-            }
-
-            th{
-                color: var(--color-acid);
-                text-align: left;
-                letter-spacing: 0.15rem;
-                padding: 0.75rem 1rem;
-                font-weight: normal;
-            }
-
-            td{
-                color: var(--color-white);
-                padding: 0.75rem 1rem;
-                border-bottom: 1px solid var(--color-gray);
-            }
-
-            tr:last-child td{
-                border-bottom: none;
-            }
-
-            tr:hover td{
-                background-color: var(--color-black);
-            }
-        }
+        
     }
 
         /* Stack */

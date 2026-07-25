@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script defer src="https://www.googletagmanager.com/gtag/js?id=G-KEV4HT2TMQ"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-KEV4HT2TMQ');
+    </script>
+    <!-- Google Tag Manager -->
+        <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+            })(window,document,'script','dataLayer','GTM-NLCF8H83');
+        </script>
+    <!-- End Google Tag Manager -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Heartsweeper Project</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/elements.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/project-detail.css">
+</head>
+<body id="project-detail">
+    <!-- Google Tag Manager (noscript) -->
+        <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NLCF8H83"
+        height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <header>
+        <div id="line"></div>
+        <section id="navbar" class="navbar-project-detail">
+            <a href="index.html"><img src="logo.svg" alt="Logo personal" id="logo" width="200" height="50"></a>
+            <a href="projects.html" class="to-projects"><span data-icon="arrowLeft"></span> ATRÁS</a>
+        </section>
+    </header>
+    <main id="main-project-detail">
+        <section class="project-header">
+            <img src="assets/images/projects/ss-heartsweeper.png" alt="Imagen del inicio de sesión de la web">
+            <div class="project-header-content">
+                <p class="project-subtitle">Juego - 2026</p>
+                <h1>HEARTSWEEPER</h1>
+                <div class="links">
+                    <a id="demo" href="https://heartsweeper.irenemendoza.dev/" target="_blank">VER DEMO EN VIVO <span data-icon="arrowRight"></span></a>
+                    <a id="repo" href="https://github.com/irenemendoza/Heartsweeper-React" target="_blank">VER REPOSITORIO  <span data-icon="arrowRight"></span></a>
+                </div>
+            </div>
+        </section>
+        <hr class="separacion-project">
+        <section class="project-description project-problem">
+            <p class="section-label">// 01 - DESCRIPCIÓN</p>
+            <h2>¿De qué trata?</h2>
+            <div class="problem">
+                <p>
+                    HeartSweeper es una reinterpretación del clásico buscaminas: en vez de minas, corazones ocultos. El objetivo, descubrir todo el tablero sin destaparlos.
+                </p>
+                <p>
+                    No es solo un ejercicio de UI. Es un proyecto que ha vivido dos vidas: nació en JavaScript vanilla como ejercicio de lógica de juego, evolucionó hacia una aplicación full-stack con ranking global persistente, y más tarde lo reconstruí por completo en React para consolidar fundamentos del framework diseñando y desplegando, de nuevo desde cero, su propia API serverless independiente.
+                </p>
+            </div>
+        </section>
+        <hr class="separacion-project">
+        <section class="project-description project-problem">
+            <p class="section-label">// 02 - EL RETO</p>
+            <ol>
+                <li><span class="acent">Lógica de juego no trivial.</span>El revelado en cascada de celdas vacías exige un algoritmo de flood fill recursivo que calcule en tiempo real los corazones vecinos y determine cuándo se cumplen las condiciones de victoria o derrota.</li>
+                <li><span class="acent">Persistencia real, no local.</span>Un ranking en <code class="inline-code">localStorage</code> se pierde al cambiar de dispositivo. Quería puntuaciones globales, siempre disponibles, sin montar un backend tradicional con servidor y base de datos gestionados.</li>
+            </ol>
+        </section>
+        <hr class="separacion-project">
+        <section class="project-description project-problem">
+            <p class="section-label">// 03 - LA EVOLUCIÓN: de JS vanilla a React</p>
+            <h2>v1 - JS vanilla (Buscacorazones)</h2>
+            <p>La primera versión nació como ejercicio de lógica pura: generación de tablero, colocación aleatoria según dificultad, apretura en cascada, detección de victoria/derrota. Con el tiempo creció hacia una app full-stack real:</p>
+            <ul>
+                <li><span class="acent">Backend inicial con Supabase (BaaS)</span> para el leaderboard global.</li>
+                <li><span>Migración completa a una API propia:</span>Cloudflare Worker + D1 (SQLite en el edge), con validación de payloads, CORS restringido a dominio propio y migraciones SQL versionadas.</li>
+                <li>No fue un lift and shift: implicó diseñar el esquema de datos, escribir los endpoints REST <code class="inline-code">POST/GET /api/scores</code> y desplegar infraestructura serverless real en producción.</li>
+                <li>Frontend con Vite + Sass, y SweetAlert2 sustituyendo los <code class="inline-code">alert</code>/<code class="inline-code">prompt</code> nativos.</li>
+            </ul>
+            <h2>Por qué migrar a React</h2>
+            <p>No fue por necesidad técnica del proyecto, la versión JS ya funcionaba en producción con su propia API. Fue una decisión de aprendizaje deliberada: quería consolidar fundamentos de React (gestión de estado, lifting state, separación de lógica pura y efectos secundarios) construyendo desde cero, sin plantillas, y aplicando de nuevo lo aprendido sobre backends serverless para diseñar y desplegar una segunda API independiente, propia de esta versión.</p>
+            <h2>v1 vs v2 - Comparativa</h2>
+            <table>
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>v1 - JS vanilla</th>
+                            <th>v2 - React 19</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Renderizado</td>
+                            <td>Manipulación directa del DOM</td>
+                            <td>Componentes declarativos + estado</td>
+                        </tr>
+                        <tr>
+                            <td>Gestión de estado</td>
+                            <td>Variables globales / closures</td>
+                            <td>Lifting state hacia Game como fuente de verdad</td>
+                        </tr>
+                        <tr>
+                            <td>Estilos</td>
+                            <td>Sass</td>
+                            <td>Sass (SCSS) + CSS custom properties inyectadas desde JSX</td>
+                        </tr>
+                        <tr>
+                            <td>UX feedback</td>
+                            <td>SweetAlert2</td>
+                            <td>Modal propio + animación de corazones al ganar</td>
+                        </tr>
+                        <tr>
+                            <td>Backend</td>
+                            <td>Supabase  <span data-icon="arrowRight"></span> migrado a Cloudflare Workers + D1 (API propia)</td>
+                            <td>Cloudflare Workers (segunda API propia, independiente de la de v1)</td>
+                        </tr>
+                        <tr>
+                            <td>Punto fuerte</td>
+                            <td>Control total, cero dependencias de framework, demuestra fundamentos puros de JS</td>
+                            <td>Código más mantenible y escalable, lógica de juego desacoplada de la UI</td>
+                        </tr>
+                        <tr>
+                            <td>Punto débil</td>
+                            <td>Lógica y renderizado más entrelazados, refactors más costosos</td>
+                            <td>Curva de configuración inicial de React/JSX/build tooling
+                        </tr>
+                    </tbody>
+                </table>
+        </section>
+        <hr class="separacion-project">
+        <section class="project-description project-demo">
+            <p class="section-label">// 04 - DEMO</p>
+            <h2>Prueba las dos versiones</h2>
+            <a class="demo-link" href="https://heartsweeper.irenemendoza.dev/" target="_blank" rel="noopener noreferrer">VERSIÓN REACT</a>
+            <a class="demo-link" href="https://heartsweeper-js.irenemendoza.dev/" target="_blank" rel="noopener noreferrer">VERSIÓN JS</a>
+        </section>
+        <hr class="separacion-project">
+        <section class="project-description project-demo">
+            <p class="section-label">// 05 - SOLUCIÓN TÉCNICA</p>
+            <h2>Frontend (React19 + Vite)</h2>
+            <ul>
+                <li>Tablero configurable (8x8 / 16x16) con tres niveles de dificultad.</li>
+                <li>Flood fill recursivo separado en <code class="inline-code">expandirCelda</code> (lógica pura) y <code class="inline-code">revealCell</code> (actualización de estado) testeable y razonable de forma independiente de React.</li>
+                <li>Lifting state: el estado compartido (celdas abiertas, cronómetro, fin de partida, ranking) se eleva a Game que actúa como fuente de verdad.</li>
+                <li>Cronómetro sincronizado con el ciclo de vida de la partida, modal con formulario controlado, y animación de corazones cayendo al ganar.</li>
+                <li>Sass (SCSS) con variables y mixins, grid dinámico vía CSS custom properties inyectadas desde JSX.</li>
+            </ul>
+            <h2>Backend (Cloudflare Workers)</h2>
+            <ul>
+                <li>API propia para el ranking: <code class="inline-code">POST /api/scores</code> (guardar), <code class="inline-code">GET /api/scores</code> (consultar, filtrado por tamaño de tablero y dificultad).</li>
+                <li>Consumo desacoplado en un módulo dedicado, <code class="inline-code">scoresApi.js</code>.</li>
+                <li>Ranking global, persistente, sin infraestructura que festionar, coste y complejidad mínimos frente a un backend tradicional.</li>
+            </ul>
+        </section>
+        <hr class="separacion-project">
+        <section class="project-description project-stack">
+            <p class="section-label">// 06 - STACK</p>
+            <h2>Tecnologías utilizadas.</h2>
+            <h3>v2 - React</h3>
+            <ul id="stack-list">
+                <li>React 19</li>
+                <li>Vite</li>
+                <li>Sass (SCSS)</li>
+                <li>Cloudflare Workers</li>
+                <li>D1</li>
+                <li>Vercel</li>
+            </ul>
+            <h3>v1 - JS</h3>
+            <ul id="stack-list">
+                <li>JavaScript</li>
+                <li>Vite</li>
+                <li>Sass (SCSS)</li>
+                <li>Cloudflare Workers</li>
+                <li>D1</li>
+                <li>Vercel</li>
+            </ul>
+        </section>
+        <hr class="separacion-project">
+        <section class="project-description project-retos">
+            <div class="project-retos-header">
+                <p class="section-label">// 07 - RETOS & APRENDIZAJES</p>
+                <h2>Lo que aprendí.</h2>
+                <p>El proyecto no llegó a implantarse en el hotel real porque la dirección descartó la inversión, pero el proceso de desarrollo generó aprendizajes técnicos concretos que puedo defender en cualquier entrevista:</p>
+            </div>
+            <div class="project-retos-content">
+                <article>
+                    <span>01</span>
+                    <div>
+                        <h3>Estado compartido sin caos: lifting state bien pensado</h3>
+                        <p>En una app de tamaño mediano es fácil caer en prop drilling excesivo o en estado duplicado entre componentes. Elevé el estado compartido (celdas abiertas, cronómetro, fin de partida, ranking) al componente <code class="inline-code">Game</code>, que actúa como única fuente de verdad. El resultado: un flujo de datos predecible y componentes hijos que reciben solo lo que necesitan, sin acoplarse entre sí.</p>    
+                    </div>
+                </article>
+                <article>
+                    <span>02</span>
+                    <div>
+                        <h3>Separar lógica pura de efectos secundarios</h3>
+                        <p>El flood fill del tablero vive en una función pura <code class="inline-code">expandirCelda</code> completamente aislada de React; la actualización de estado vive en <code class="inline-code">revealCell</code>. Esta separación no es un detalle estético: significa que la lógica de juego se puede razonar, testear y depurar sin necesidad de montar componentes ni simular el ciclo de vida de React, algo que se nota especialmente cuando hay que localizar un bug de cálculo en el tablero.</p>
+                    </div>
+                </article>
+                <article>
+                    <span>03</span>
+                    <div>
+                        <h3>Diseñar una API REST propia, no solo consumirla</h3>
+                        <p>Más allá de hacer <code class="inline-code">fetch</code> a un endpoint, diseñé el esquema de datos, los endpoints <code class="inline-code">POST/GET /api/scores</code> y las reglas de vvalidación de una API ligera desplegada en Cloudflare Workers. Desacoplé además la lógica de red del resto de la app en un módulo dedicado <code class="inline-code">scoresApi.js</code>, de forma que cambiar de backend en el futuro no debería tocar ni un componente de la interfaz.</p>
+                    </div>
+                </article>
+                <article>
+                    <span>04</span>
+                    <div>
+                        <h3>Migrar arquitectura en producción sin romper nada</h3>
+                        <p>En la versión anterior del proyecto, sustituí un backend basado en Supabase por una API propia sobre Cloudflare Workers + D1, sin que el frontend que la consumía dejara de funcionar en ningún momento. No fue un simple cambio de proveedor: implicó rediseñar el esquema de datos, versionar migraciones SQL y justificar la decisión más allá de "hacer que funcione" evaluando trade-offs realies entre un BaaS y una solución serverless propia.</p>
+                    </div>
+                </article>
+                <article>
+                    <span>05</span>
+                    <div>
+                        <h3>Algoritmia de juego aplicada a un problema real</h3>
+                        <p>Destrás de un juego aparentemente sencillo hay un algoritmo de flood fill recursivo que calcula en tiempo real los corazones vecinos de cada celda, genera el tablero de forma procedural según la dificultar elegida, y determina con precisión cuándo se cumplen las condiciones de victoria o derrota. Un buen ejemplo de cómo un problema clásico de algoritmia se traduce en código de producción.</p>    
+                    </div>
+                </article>
+                <article>
+                    <span>06</span>
+                    <div>
+                        <h3>Despliegue continuo, no solo código en un repositorio</h3>
+                        <p>El proyecto está desplegado en Vercel con integración directa desde el repositorio: cada <code class="inline-code">git push</code> actualiza la app en producción. Tener el hábito de desplegar desde el primer commit, en lugar de dejarlo para el final, permitió detectar problemas de producción pronto y tratar el despliegue como parte del desarrollo, no como un paso posterios.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <a href="projects.html">VOLVER A todos los proyectos</a>
+        <a href="index.html"><img src="logo.svg" alt="Logo personal" width="200" height="50"></a>
+    </footer>
+    <div class="background">
+        <div id="cursor"></div>
+        <section id="hero">
+            <div class="hero-bg-bubble bubble1"></div>
+            <div class="hero-bg-bubble bubble2"></div>
+            <div class="hero-bg-bubble bubble3"></div>
+        </section>
+    </div>
+
+    
+    <div id="lightbox">
+        <button id="lightbox-close" aria-label="Cerrar">&#x2715;</button>
+        <img id="lightbox-img" src="" alt="">
+    </div>
+    <script src="js/main.js"></script>
+    <script src="assets/icons/icons.js"></script>
+</body>
+</html>
+
+            
