@@ -122,7 +122,7 @@
                         </tr>
                         <tr>
                             <td>Punto fuerte</td>
-                            <td>Control total, cero dependencias de framework, demuestra fundamentos puros de JS</td>
+                            <td>Control total, cero dependencias de framework</td>
                             <td>Código más mantenible y escalable, lógica de juego desacoplada de la UI</td>
                         </tr>
                         <tr>
@@ -188,7 +188,6 @@
             <div class="project-retos-header">
                 <p class="section-label">// 07 - RETOS & APRENDIZAJES</p>
                 <h2>Lo que aprendí.</h2>
-                <p>El proyecto no llegó a implantarse en el hotel real porque la dirección descartó la inversión, pero el proceso de desarrollo generó aprendizajes técnicos concretos que puedo defender en cualquier entrevista:</p>
             </div>
             <div class="project-retos-content">
                 <article>
@@ -209,28 +208,28 @@
                     <span>03</span>
                     <div>
                         <h3>Diseñar una API REST propia, no solo consumirla</h3>
-                        <p>Más allá de hacer <code class="inline-code">fetch</code> a un endpoint, diseñé el esquema de datos, los endpoints <code class="inline-code">POST/GET /api/scores</code> y las reglas de vvalidación de una API ligera desplegada en Cloudflare Workers. Desacoplé además la lógica de red del resto de la app en un módulo dedicado <code class="inline-code">scoresApi.js</code>, de forma que cambiar de backend en el futuro no debería tocar ni un componente de la interfaz.</p>
+                        <p>Más allá de hacer <code class="inline-code">fetch</code> a un endpoint, diseñé el esquema de datos, los endpoints <code class="inline-code">POST/GET /api/scores</code> y las reglas de validación de una API ligera desplegada en Cloudflare Workers. Desacoplé además la lógica de red del resto de la app en un módulo dedicado <code class="inline-code">scoresApi.js</code>, de forma que cambiar de backend en el futuro no debería tocar ni un componente de la interfaz.</p>
                     </div>
                 </article>
                 <article>
                     <span>04</span>
                     <div>
                         <h3>Migrar arquitectura en producción sin romper nada</h3>
-                        <p>En la versión anterior del proyecto, sustituí un backend basado en Supabase por una API propia sobre Cloudflare Workers + D1, sin que el frontend que la consumía dejara de funcionar en ningún momento. No fue un simple cambio de proveedor: implicó rediseñar el esquema de datos, versionar migraciones SQL y justificar la decisión más allá de "hacer que funcione" evaluando trade-offs realies entre un BaaS y una solución serverless propia.</p>
+                        <p>En la versión anterior del proyecto, sustituí un backend basado en Supabase por una API propia sobre Cloudflare Workers + D1, sin que el frontend que la consumía dejara de funcionar en ningún momento. No fue un simple cambio de proveedor: implicó rediseñar el esquema de datos, versionar migraciones SQL y justificar la decisión más allá de "hacer que funcione" evaluando trade-offs reales entre un BaaS y una solución serverless propia.</p>
                     </div>
                 </article>
                 <article>
                     <span>05</span>
                     <div>
                         <h3>Algoritmia de juego aplicada a un problema real</h3>
-                        <p>Destrás de un juego aparentemente sencillo hay un algoritmo de flood fill recursivo que calcula en tiempo real los corazones vecinos de cada celda, genera el tablero de forma procedural según la dificultar elegida, y determina con precisión cuándo se cumplen las condiciones de victoria o derrota. Un buen ejemplo de cómo un problema clásico de algoritmia se traduce en código de producción.</p>    
+                        <p>Destrás de un juego aparentemente sencillo hay un algoritmo de flood fill recursivo que calcula en tiempo real los corazones vecinos de cada celda, genera el tablero de forma procedural según la dificultad elegida, y determina con precisión cuándo se cumplen las condiciones de victoria o derrota. Un buen ejemplo de cómo un problema clásico de algoritmia se traduce en código de producción.</p>    
                     </div>
                 </article>
                 <article>
                     <span>06</span>
                     <div>
                         <h3>Despliegue continuo, no solo código en un repositorio</h3>
-                        <p>El proyecto está desplegado en Vercel con integración directa desde el repositorio: cada <code class="inline-code">git push</code> actualiza la app en producción. Tener el hábito de desplegar desde el primer commit, en lugar de dejarlo para el final, permitió detectar problemas de producción pronto y tratar el despliegue como parte del desarrollo, no como un paso posterios.</p>
+                        <p>El proyecto está desplegado en Vercel con integración directa desde el repositorio: cada <code class="inline-code">git push</code> actualiza la app en producción. Tener el hábito de desplegar desde el primer commit, en lugar de dejarlo para el final, permitió detectar problemas de producción pronto y tratar el despliegue como parte del desarrollo, no como un paso posterior.</p>
                     </div>
                 </article>
             </div>
